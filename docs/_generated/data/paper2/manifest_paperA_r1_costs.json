@@ -1,0 +1,23 @@
+{
+  "git_sha": "d10fa2ecc72f0c9a52bad84eb90b70515512a884",
+  "git_branch": "feat/paper2-mlst-r1",
+  "git_dirty": true,
+  "timestamp_utc": "2026-12-16T09:42:36.460797+00:00",
+  "python": "3.12.3",
+  "numpy": "2.5.0",
+  "scipy": "1.18.0",
+  "mpmath": "1.3.0",
+  "platform": "Linux 6.17.0-1026-nvidia aarch64",
+  "precision": "fp64 + mpmath dps=50",
+  "driver": "paperA_r1_acceptance.costs",
+  "launch": {
+    "git_sha": "d10fa2ecc72f0c9a52bad84eb90b70515512a884",
+    "git_dirty": true,
+    "timestamp_utc": "2026-12-16T09:42:36.192016+00:00"
+  },
+  "training": false,
+  "outputs": [
+    "paperA_r1_costs.json"
+  ],
+  "specification": "2026-12-16-mlst-r1-acceptance-costs.md"
+}

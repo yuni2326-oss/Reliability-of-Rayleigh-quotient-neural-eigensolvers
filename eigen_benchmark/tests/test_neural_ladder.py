@@ -21,7 +21,7 @@ def test_i5_oracle_fits_both_value_and_curvature():
     dev = "cuda"
     ens = net.EnsembleMLP(2, seed=0, device=dev)
     xs, wq = core.gauss_nodes(128, dev)
-    ladder.make_ladder("I5", mode=2, iters=2500)(ens, 1, xs, wq)
+    ladder.make_ladder("I5", mode=2)(ens, 1, xs, wq)          # 벤치마크가 쓰는 기본 반복 수 — 2,500회에서는 오차가 아직 문턱 근처에서 출렁인다
     with torch.no_grad():
         ph, d2 = core.eval_phi(ens, xs)
     x = xs.cpu().numpy(); w = wq.cpu().numpy()

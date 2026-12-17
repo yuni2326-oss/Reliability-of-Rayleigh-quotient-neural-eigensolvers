@@ -1,11 +1,11 @@
-"""논문 A MLST v3 Word 메모(2026-10-15) 대응 검사. 학습 없이 커밋된 기록·배열과 고전 경로만 쓴다.
+"""10월 실험의 추가 검사(2026-10-15). 학습 없이 커밋된 기록·배열과 고전 경로만 쓴다.
 
-- `timing_spans` — 반복 측정의 max/min을 자릿수(log10)로. 표 16의 순위가 타이밍 산포보다 큰지 본다(본문 메모 [17]).
+- `timing_spans` — 반복 측정의 max/min을 자릿수(log10)로. 표 16의 순위가 타이밍 산포보다 큰지 본다.
 - `quad_remainder`·`reference_check` — fp32 고정 스팬 비교(보충 표 S21)의 기준은 fp64 SVD 최소제곱이다. 같은 배열을
-  binary128(aarch64의 long double)로 두 번 직교화한 MGS 잔여와 비교해 기준 자체의 정밀도를 잰다(본문 [9], 보충 [24]).
+  binary128(aarch64의 long double)로 두 번 직교화한 MGS 잔여와 비교해 기준 자체의 정밀도를 잰다.
 - `cholesky_boundary` — 원시 단항 N = 12의 질량행렬에서 Cholesky 실패와 eigh(K, M) 성공이 함께 나온 기록(보충 S10.7)을
-  삼각형별 LAPACK potrf, scipy 경로, eigh 드라이버별로 다시 잰다(보충 [9]). 라이브러리 판마다 따로 돌린다.
-- `coarse_target_seconds` — arm (c)의 조립 Ritz 목표는 학습 단계 타이머 밖에서 계산된다. 그 비용을 잰다(본문 [3]).
+  삼각형별 LAPACK potrf, scipy 경로, eigh 드라이버별로 다시 잰다. 라이브러리 판마다 따로 돌린다.
+- `coarse_target_seconds` — arm (c)의 조립 Ritz 목표는 학습 단계 타이머 밖에서 계산된다. 그 비용을 잰다.
 """
 import csv
 import json
@@ -183,7 +183,7 @@ def main(argv=None):
     manifest.write_json(os.path.join(args.data, "manifest_paperA_mlst_v3_checks.json"), manifest.build({
         "driver": "paperA_mlst_v3_checks.main", "launch": manifest.launch_provenance(),
         "inputs": ["p1_single_seed_cost.csv", "p1p4_classical_cost_repeats.csv", "p1_fp32_raw_sets.npz"],
-        "why": "v3 Word comments (2026-10-15): timing spread vs table 16 ranking, precision of the fp64 reference "
+        "why": "additional checks (2026-10-15): timing spread vs table 16 ranking, precision of the fp64 reference "
                "in table S21, Cholesky/eigh boundary at raw monomial N = 12, untimed coarse target of arm (c)"}))
     print(json.dumps({k: (v if k != "fp32_fixed_span_reference" else {"max_rel_diff": v["max_rel_diff"]})
                       for k, v in res.items()}, indent=1, default=str))

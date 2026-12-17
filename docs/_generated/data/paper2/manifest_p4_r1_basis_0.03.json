@@ -1,0 +1,40 @@
+{
+  "git_sha": "9151950e72df67fe86422008c2aa02ac39884c3c",
+  "git_branch": "unknown",
+  "git_dirty": true,
+  "timestamp_utc": "2026-12-15T09:04:45.271505+00:00",
+  "python": "3.12.3",
+  "numpy": "2.1.0",
+  "scipy": "1.17.1",
+  "mpmath": "1.3.0",
+  "platform": "Linux 6.17.0-1021-nvidia aarch64",
+  "precision": "fp64 + mpmath dps=50",
+  "driver": "run_paperA_r1.p4_cells",
+  "launch": {
+    "git_sha": "9151950e72df67fe86422008c2aa02ac39884c3c",
+    "git_dirty": false,
+    "timestamp_utc": "2026-12-15T08:55:07.459825+00:00"
+  },
+  "quick": false,
+  "cell": "basis_0.03",
+  "rule": "diagonal",
+  "storage": "basis",
+  "alpha": 0.03,
+  "iters": 4000,
+  "continue_lr": null,
+  "n_seeds": 50,
+  "n_per_block": 20,
+  "width": 64,
+  "depth": 4,
+  "n_ref": 8,
+  "beta": 3.0,
+  "prefix": "mode-1 and mode-2 states re-evaluated from p4_params_raw.npz on the training quadrature",
+  "basis": "q1, q2 = mass-orthonormal basis of the stored pair; v1 = q1, v2 = (q2 + alpha q1)/sqrt(1 + alpha^2) on all six state components",
+  "seconds": 575.9415942559717,
+  "params": "p4_params_r1_basis_0.03.npz (not in the repository)",
+  "reproduction_gate": {
+    "checked": false,
+    "why": "커밋된 같은 셀이 없다"
+  },
+  "prespecification": "2026-12-15-mlst-r1-prespecification.md"
+}

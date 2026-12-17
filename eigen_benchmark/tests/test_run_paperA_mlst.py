@@ -1,4 +1,4 @@
-"""논문 A MLST 재투고 계산의 드라이버 — 배선과 판정 산술(사전규정 2026-10-14-mlst-prespecification.md).
+"""2026년 10월 실험의 드라이버 — 배선과 판정 산술(사전규정 2026-10-14-mlst-prespecification.md).
 
 소형(quick) 설정으로 CPU에서 끝까지 돈다. 결과가 아니라 배선·파일·불변식을 본다.
 """
@@ -117,7 +117,7 @@ def test_stats_read_whatever_has_been_run(p1_dir):
     assert res["p4_raw"] is None and res["p4_adf"] is None
 
 
-# ── 재검토 후속(2026-10-15 사전규정 보완): fp32 고정 스팬 직접 시험, 정확 사영의 결과 수준 기저 불변 ──
+# ── 후속 실험(2026-10-15 사전규정 보완): fp32 고정 스팬 직접 시험, 정확 사영의 결과 수준 기저 불변 ──
 
 def _sines(k, n=257):
     x = torch.linspace(0, 1, n, dtype=torch.float64)

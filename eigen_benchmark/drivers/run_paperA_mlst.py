@@ -1,6 +1,6 @@
-"""논문 A MLST 재투고 계산 — 사전규정 `docs/paper2-cs/2026-10-14-mlst-prespecification.md`.
+"""2026년 10월 실험 — 사전규정 `docs/paper2-cs/2026-10-14-mlst-prespecification.md`.
 
-검토(`docs/paper2-cs/2026-10-14-mlst-plan-review.md`)가 정한 다섯 실행과 그 판정이다.
+다섯 실행과 그 판정이다.
 
 1. **P1-RF**(Rowan-style storage-orthogonalization control). 시드마다 모드 1–2를 커밋된 (a′) 경로로 한 번
    풀어(고정 접두부) 그 원시 쌍을 세 갈래가 함께 쓴다 — (a′) 원시 쌍 + 대각, RF 같은 쌍을 저장 시 직교화 +
@@ -304,7 +304,7 @@ def p1_basis(outdir=None, alphas=ALPHAS, alphas_operator=ALPHAS_OPERATOR, n_seed
     return {"rows": rows, "op_rows": op_rows, "outdir": d}
 
 
-# ── 재검토 후속(2026-10-15-mlst-followup-prespecification.md) ───────────────────────────────────
+# ── 후속 실험(2026-10-15-mlst-followup-prespecification.md) ───────────────────────────────────
 # (1) fp32 고정 스팬 직접 시험 — 같은 저장 집합·같은 후보에 같은 사영자의 세 실현을 fp32로 적용한다. 세 학습
 #     이력이 달라서 생기는 차이와 산술만의 차이를 가른다. (2) 정확 사영의 기저 불변을 결과 수준에서 — 섞은 기저로
 #     모드 3을 정확 사영으로 학습한다.
@@ -792,7 +792,7 @@ def _span_sine(A, B) -> float:
 
 
 def p4_policy_fields(outdir=None, device=None, quick: bool = False, chunk: int = 20_000) -> dict:
-    """두 저장 정책이 모드 3에 넘기는 입력의 장 수준 대조(메모 [11]) — `p4_params_raw.npz`(P4-RAW)와
+    """두 저장 정책이 모드 3에 넘기는 입력의 장 수준 대조 — `p4_params_raw.npz`(P4-RAW)와
     `p4_params_projected.npz`(사영 저장 재실행)의 망을 훈련 구적에서 시드마다 잰다.
 
     - 모드 1·2 망 파라미터의 비트 동일성(SHA-256)과 두 실행의 상태 차이
@@ -885,7 +885,7 @@ POSTHOC = "post hoc: added after the prespecified outputs were seen; not part of
 def p4_policy_posthoc(outdir=None, device=None, quick: bool = False, chunk: int = 20_000) -> dict:
     """사후 검사(사전규정 밖, 결과를 본 뒤) — `p4_policy_fields`를 보완한다.
 
-    - 모드 1·2 상태의 여섯 성분(변위와 네 도함수) 전부에서 두 실행의 최대 절대 차이(메모 [11]의 도함수 배열 대조)
+    - 모드 1·2 상태의 여섯 성분(변위와 네 도함수) 전부에서 두 실행의 최대 절대 차이(도함수 배열까지의 대조)
     - 학습을 마친 모드 3 상태(각 정책의 제 사영 뒤)의 두 실행 간 질량 MAC과 진폭 비. `mode3_trained_rel_diff`는 진폭에
       좌우된다 — Rayleigh 몫이 척도 불변이라 망 출력의 크기가 정해지지 않는다.
     - 사영 저장 집합 [φ₁, φ̃₂]의 정규화 비직교 |⟨φ₁, φ̃₂⟩|/(‖φ₁‖‖φ̃₂‖)와, 정확 규칙의 그람 jitter(1e-14, 절대)가 남기는

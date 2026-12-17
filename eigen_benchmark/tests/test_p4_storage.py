@@ -1,4 +1,4 @@
-"""P4 저장 규약·코너 계기(MLST 재투고 계산, 사전규정 2026-10-14-mlst-prespecification.md).
+"""P4 저장 규약·코너 계기(10월 실험, 사전규정 2026-10-14-mlst-prespecification.md).
 
 커밋된 P4는 학습한 단계의 **사영된** 상태를 저장한다(그래서 세 규칙이 같은 사영이다). P1의 기전을 2차원에서
 시험하려면 P1처럼 **원시** 출력을 저장해야 한다. 코너 계기는 재진입 코너 쪽으로 등급을 준 구적, FEM 참조 모드의
@@ -101,3 +101,68 @@ def test_adf_gradient_stays_bounded_toward_the_reentrant_corner():
     assert np.isfinite(g).all() and g.max() < 10.0 and g.min() > 1e-3
     phi = np.array([r["phi_max"] for r in rows])
     assert phi[0] > phi[1] > phi[2]                             # 코너에서 0으로 간다
+
+
+# ── 12월 실험(사전규정 2026-12-15-mlst-r1-prespecification.md): 저장 상태에서 시작, 훅, 이어 돌리기 ──
+
+def _states(out, k):
+    """`return_params=True`로 푼 단계 k의 원시 상태 (시드, 6, n_q)."""
+    ens = pn.EnsembleVecMLP(2, KW["width"], KW["depth"], seed=0, device="cpu")
+    for k_, v in out["params"][k].items():
+        ens.params[k_] = torch.as_tensor(v)
+    pts = torch.as_tensor(out["pts"])
+    with torch.no_grad():
+        return torch.func.vmap(lambda p: pn._state_one(p, ens.base, pts))(ens.params)
+
+
+@pytest.mark.parametrize("storage", ["raw", "projected"])
+def test_a_stage_started_from_stored_states_is_the_sequential_stage(storage):
+    """보관된 모드 1·2 상태를 주고 모드 3만 풀면 처음부터 순차로 푼 모드 3과 비트 단위로 같다."""
+    seq = pn.solve_p4_neural(n_modes=3, projection="diagonal", storage=storage, return_params=True, **KW)
+    w = torch.as_tensor(seq["w"])
+    S1, S2 = _states(seq, 0), _states(seq, 1)
+    if storage == "projected":
+        S2 = torch.func.vmap(lambda a, b: pn.PROJECTIONS["diagonal"](a, b[None], w))(S2, S1)
+    st = pn.solve_p4_neural(n_modes=3, projection="diagonal", storage=storage, stored_states=[S1, S2], **KW)
+    np.testing.assert_array_equal(st["lam"][2], seq["lam"][2])
+    np.testing.assert_array_equal(st["shapes"][2], seq["shapes"][2])
+    # 저장 단계의 λ는 준 상태의 Rayleigh 몫이다 — 사영 저장이면 보고값과 같고, 원시 저장의 모드 2는 사영 전 값이다.
+    n_same = 2 if storage == "projected" else 1
+    np.testing.assert_allclose(st["lam"][:n_same], seq["lam"][:n_same], rtol=1e-12)
+    assert st["n_stored"] == 2 and seq["n_stored"] == 0
+    assert st["history"][0] == [] and st["history"][1] == [] and len(st["history"][2]) > 0
+    with pytest.raises(ValueError):                                  # 풀 단계가 남지 않는다
+        pn.solve_p4_neural(n_modes=2, projection="diagonal", stored_states=[S1, S2], **KW)
+    with pytest.raises(ValueError):                                  # 검사 격자는 망을 다시 재야 한다
+        pn.solve_p4_neural(n_modes=3, projection="diagonal", stored_states=[S1, S2], check_n_per_block=8, **KW)
+
+
+def test_p4_snapshot_hook_leaves_the_training_bitwise_unchanged():
+    calls = []
+    a = pn.solve_p4_neural(n_modes=2, projection="diagonal", **KW)
+    b = pn.solve_p4_neural(n_modes=2, projection="diagonal", on_snapshot=lambda k, it, ens: calls.append((k, it)), **KW)
+    np.testing.assert_array_equal(a["lam"], b["lam"])
+    np.testing.assert_array_equal(a["shapes"], b["shapes"])
+    assert calls == [(k, it) for k in (0, 1) for it in (0, 2, 4, 6)]
+
+
+def test_continuation_runs_the_original_schedule_first_and_then_holds_the_rate():
+    """이어 돌리기 — 원래 일정(iters)의 끝 상태를 비트 단위로 지나간 뒤 같은 최적화 상태로 고정 학습률을 쓴다."""
+    base = pn.solve_p4_neural(n_modes=1, projection="diagonal", return_params=True, **KW)
+    seen = {}
+
+    def hook(k, it, ens):
+        seen[it] = {k_: v.detach().clone() for k_, v in ens.params.items()}
+
+    c = pn.solve_p4_neural(n_modes=1, projection="diagonal", continue_to=12, continue_lr=1e-3, on_snapshot=hook,
+                           return_params=True, **KW)
+    assert [h[0] for h in c["history"][0]] == [0, 2, 4, 6, 8, 10, 12] and sorted(seen) == [0, 2, 4, 6, 8, 10, 12]
+    for k_, v in base["params"][0].items():
+        np.testing.assert_array_equal(seen[6][k_].numpy(), v)        # 원래 예산의 끝 = 커밋된 경로의 끝
+    for x, y in zip(base["history"][0], c["history"][0]):
+        np.testing.assert_array_equal(x[2], y[2])
+    assert any(not np.array_equal(c["params"][0][k_], v) for k_, v in base["params"][0].items())
+    with pytest.raises(ValueError):
+        pn.solve_p4_neural(n_modes=1, projection="diagonal", continue_to=4, continue_lr=1e-3, **KW)
+    with pytest.raises(ValueError):
+        pn.solve_p4_neural(n_modes=1, projection="diagonal", continue_to=12, **KW)      # 학습률을 안 정했다

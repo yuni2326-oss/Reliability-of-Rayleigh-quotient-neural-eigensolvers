@@ -1,0 +1,33 @@
+{
+  "git_sha": "9151950e72df67fe86422008c2aa02ac39884c3c",
+  "git_branch": "unknown",
+  "git_dirty": true,
+  "timestamp_utc": "2026-12-15T10:58:23.945090+00:00",
+  "python": "3.12.3",
+  "numpy": "2.1.0",
+  "scipy": "1.17.1",
+  "mpmath": "1.3.0",
+  "platform": "Linux 6.17.0-1026-nvidia aarch64",
+  "precision": "fp64 + mpmath dps=50",
+  "driver": "run_paperA_r1.fp32_rf",
+  "launch": {
+    "git_sha": "9151950e72df67fe86422008c2aa02ac39884c3c",
+    "git_dirty": false,
+    "timestamp_utc": "2026-12-15T10:43:57.475282+00:00"
+  },
+  "quick": false,
+  "n_modes": 10,
+  "n_seeds": 50,
+  "iters": 4000,
+  "dtype": "float32",
+  "rf_fp32": "rerun of the committed float32 storage-orthogonalization control",
+  "rf2_fp32": "the same prefix and rule; every stored state receives a second pass of the same projection, the reported field stays the single-pass one",
+  "diagnostics": "stored set handed to each stage, per seed, measured in float64 (mgs_defect runs the orthonormalization in float32)",
+  "reproduction_gate": {
+    "checked": true,
+    "n": 500,
+    "bit_identical": 500,
+    "pass": true
+  },
+  "prespecification": "2026-12-15-mlst-r1-prespecification.md"
+}

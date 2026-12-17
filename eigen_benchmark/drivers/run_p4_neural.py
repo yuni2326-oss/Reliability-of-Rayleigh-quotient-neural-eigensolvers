@@ -59,10 +59,12 @@ def main(outdir=None, n_modes: int = 3, n_seeds: int = 50, iters: int = 4000,
                    n_ref, beta)
 
 
-def _score(out, rows, recs, n_modes, n_seeds, iters, ext, lam_ref, ref_shapes, w):
-    """사전등록 4분기로 한 arm을 채점한다 — main과 run_arms가 **같은 게이트**를 쓴다."""
+def _score(out, rows, recs, n_modes, n_seeds, iters, ext, lam_ref, ref_shapes, w, modes=None):
+    """사전등록 4분기로 한 arm을 채점한다 — main과 run_arms가 **같은 게이트**를 쓴다.
+
+    `modes`를 주면 그 모드만 채점한다 — 저장 상태에서 시작한 실행은 앞 단계에 이력이 없다(12월 실험)."""
     drift = out.get("quadrature_drift")
-    for m in range(1, n_modes + 1):
+    for m in (range(1, n_modes + 1) if modes is None else modes):
         target = ext.get(m, float(lam_ref[m - 1]))
         dvec = (np.asarray(drift)[m - 1] if drift is not None
                 and len(np.asarray(drift)) >= m else None)

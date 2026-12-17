@@ -1,0 +1,554 @@
+{
+  "status": "plug-in estimates from representative attempt times, joint seed-wise success counts, and the acceptance checks of modes 1 to k",
+  "verified": {
+    "1|0.01|classical": {
+      "solver": "monomial_raw",
+      "stage_seconds": 0.00017342297360301018,
+      "attempt_seconds": 0.00017342297360301018,
+      "check_seconds": 0.013378440984524786,
+      "n": 1,
+      "n_stage": 1,
+      "n_chain": 1,
+      "E_stage": 0.00017342297360301018,
+      "E_chain": 0.00017342297360301018,
+      "E_verified": 0.013551863958127797,
+      "E_verified_wilson": null
+    },
+    "1|0.01|neural_randfeat": {
+      "solver": "f_eig_pielm(nf=20)",
+      "stage_seconds": 0.013200869550928473,
+      "attempt_seconds": 0.013200869550928473,
+      "check_seconds": 0.013333962066099048,
+      "n": 50,
+      "n_stage": 50,
+      "n_chain": 50,
+      "E_stage": 0.013200869550928473,
+      "E_chain": 0.013200869550928473,
+      "E_verified": 0.02653483161702752,
+      "E_verified_wilson": [
+        0.02653483161702752,
+        0.02857348087740162
+      ]
+    },
+    "1|0.01|neural_gradient": {
+      "solver": "c_curriculum(stage1=0.5)",
+      "stage_seconds": 37.535870822146535,
+      "attempt_seconds": 37.535870822146535,
+      "check_seconds": 0.019750719075091183,
+      "n": 50,
+      "n_stage": 50,
+      "n_chain": 50,
+      "E_stage": 37.535870822146535,
+      "E_chain": 37.535870822146535,
+      "E_verified": 37.555621541221626,
+      "E_verified_wilson": [
+        37.555621541221626,
+        40.440989015299365
+      ]
+    },
+    "1|0.001|classical": {
+      "solver": "monomial_raw",
+      "stage_seconds": 0.00017342297360301018,
+      "attempt_seconds": 0.00017342297360301018,
+      "check_seconds": 0.013378440984524786,
+      "n": 1,
+      "n_stage": 1,
+      "n_chain": 1,
+      "E_stage": 0.00017342297360301018,
+      "E_chain": 0.00017342297360301018,
+      "E_verified": 0.013551863958127797,
+      "E_verified_wilson": null
+    },
+    "1|0.001|neural_randfeat": {
+      "solver": "f_eig_pielm(nf=20)",
+      "stage_seconds": 0.013200869550928473,
+      "attempt_seconds": 0.013200869550928473,
+      "check_seconds": 0.013333962066099048,
+      "n": 50,
+      "n_stage": 50,
+      "n_chain": 50,
+      "E_stage": 0.013200869550928473,
+      "E_chain": 0.013200869550928473,
+      "E_verified": 0.02653483161702752,
+      "E_verified_wilson": [
+        0.02653483161702752,
+        0.02857348087740162
+      ]
+    },
+    "1|0.001|neural_gradient": {
+      "solver": "c_curriculum(stage1=0.5)",
+      "stage_seconds": 37.535870822146535,
+      "attempt_seconds": 37.535870822146535,
+      "check_seconds": 0.019750719075091183,
+      "n": 50,
+      "n_stage": 50,
+      "n_chain": 50,
+      "E_stage": 37.535870822146535,
+      "E_chain": 37.535870822146535,
+      "E_verified": 37.555621541221626,
+      "E_verified_wilson": [
+        37.555621541221626,
+        40.440989015299365
+      ]
+    },
+    "1|0.0001|classical": {
+      "solver": "monomial_raw",
+      "stage_seconds": 0.00017342297360301018,
+      "attempt_seconds": 0.00017342297360301018,
+      "check_seconds": 0.013378440984524786,
+      "n": 1,
+      "n_stage": 1,
+      "n_chain": 1,
+      "E_stage": 0.00017342297360301018,
+      "E_chain": 0.00017342297360301018,
+      "E_verified": 0.013551863958127797,
+      "E_verified_wilson": null
+    },
+    "1|0.0001|neural_randfeat": {
+      "solver": "f_eig_pielm(nf=20)",
+      "stage_seconds": 0.013200869550928473,
+      "attempt_seconds": 0.013200869550928473,
+      "check_seconds": 0.013333962066099048,
+      "n": 50,
+      "n_stage": 50,
+      "n_chain": 50,
+      "E_stage": 0.013200869550928473,
+      "E_chain": 0.013200869550928473,
+      "E_verified": 0.02653483161702752,
+      "E_verified_wilson": [
+        0.02653483161702752,
+        0.02857348087740162
+      ]
+    },
+    "1|0.0001|neural_gradient": {
+      "solver": "c_curriculum(stage1=0.5)",
+      "stage_seconds": 37.535870822146535,
+      "attempt_seconds": 37.535870822146535,
+      "check_seconds": 0.019750719075091183,
+      "n": 50,
+      "n_stage": 50,
+      "n_chain": 50,
+      "E_stage": 37.535870822146535,
+      "E_chain": 37.535870822146535,
+      "E_verified": 37.555621541221626,
+      "E_verified_wilson": [
+        37.555621541221626,
+        40.440989015299365
+      ]
+    },
+    "1|1e-06|classical": {
+      "solver": "monomial_raw",
+      "stage_seconds": 0.00017342297360301018,
+      "attempt_seconds": 0.00017342297360301018,
+      "check_seconds": 0.013378440984524786,
+      "n": 1,
+      "n_stage": 1,
+      "n_chain": 1,
+      "E_stage": 0.00017342297360301018,
+      "E_chain": 0.00017342297360301018,
+      "E_verified": 0.013551863958127797,
+      "E_verified_wilson": null
+    },
+    "1|1e-06|neural_randfeat": {
+      "solver": "f_eig_pielm(nf=40)",
+      "stage_seconds": 0.013697063084691763,
+      "attempt_seconds": 0.013697063084691763,
+      "check_seconds": 0.01348594599403441,
+      "n": 50,
+      "n_stage": 50,
+      "n_chain": 50,
+      "E_stage": 0.013697063084691763,
+      "E_chain": 0.013697063084691763,
+      "E_verified": 0.027183009078726172,
+      "E_verified_wilson": [
+        0.027183009078726172,
+        0.029271457279675988
+      ]
+    },
+    "1|1e-06|neural_gradient": {
+      "solver": "a_prime_projection_diagonal",
+      "stage_seconds": 40.229763705981895,
+      "attempt_seconds": 40.229763705981895,
+      "check_seconds": 0.019750719075091183,
+      "n": 50,
+      "n_stage": 7,
+      "n_chain": 7,
+      "E_stage": 287.35545504272784,
+      "E_chain": 287.35545504272784,
+      "E_verified": 287.4965316075499,
+      "E_verified_wilson": [
+        153.70509690995826,
+        579.0602645595891
+      ]
+    },
+    "2|0.01|classical": {
+      "solver": "monomial_raw",
+      "stage_seconds": 0.00017342297360301018,
+      "attempt_seconds": 0.00017342297360301018,
+      "check_seconds": 0.026575012132525444,
+      "n": 1,
+      "n_stage": 1,
+      "n_chain": 1,
+      "E_stage": 0.00017342297360301018,
+      "E_chain": 0.00017342297360301018,
+      "E_verified": 0.026748435106128454,
+      "E_verified_wilson": null
+    },
+    "2|0.01|neural_randfeat": {
+      "solver": "f_eig_pielm(nf=20)",
+      "stage_seconds": 0.013200869550928473,
+      "attempt_seconds": 0.013200869550928473,
+      "check_seconds": 0.026690261205658317,
+      "n": 50,
+      "n_stage": 50,
+      "n_chain": 50,
+      "E_stage": 0.013200869550928473,
+      "E_chain": 0.013200869550928473,
+      "E_verified": 0.03989113075658679,
+      "E_verified_wilson": [
+        0.03989113075658679,
+        0.04295593348027229
+      ]
+    },
+    "2|0.01|neural_gradient": {
+      "solver": "d_neural_basis_galerkin(M=9)",
+      "stage_seconds": 36.28245244384743,
+      "attempt_seconds": 36.28245244384743,
+      "check_seconds": 0.14712911704555154,
+      "n": 50,
+      "n_stage": 36,
+      "n_chain": 35,
+      "E_stage": 50.392295060899215,
+      "E_chain": 51.832074919782045,
+      "E_verified": 52.042259372704265,
+      "E_verified_wilson": [
+        45.03236314631467,
+        64.76410406794975
+      ]
+    },
+    "2|0.001|classical": {
+      "solver": "monomial_raw",
+      "stage_seconds": 0.00017342297360301018,
+      "attempt_seconds": 0.00017342297360301018,
+      "check_seconds": 0.026575012132525444,
+      "n": 1,
+      "n_stage": 1,
+      "n_chain": 1,
+      "E_stage": 0.00017342297360301018,
+      "E_chain": 0.00017342297360301018,
+      "E_verified": 0.026748435106128454,
+      "E_verified_wilson": null
+    },
+    "2|0.001|neural_randfeat": {
+      "solver": "f_eig_pielm(nf=20)",
+      "stage_seconds": 0.013200869550928473,
+      "attempt_seconds": 0.013200869550928473,
+      "check_seconds": 0.026690261205658317,
+      "n": 50,
+      "n_stage": 50,
+      "n_chain": 50,
+      "E_stage": 0.013200869550928473,
+      "E_chain": 0.013200869550928473,
+      "E_verified": 0.03989113075658679,
+      "E_verified_wilson": [
+        0.03989113075658679,
+        0.04295593348027229
+      ]
+    },
+    "2|0.001|neural_gradient": {
+      "solver": "a_prime_projection_diagonal",
+      "stage_seconds": 75.18481463799253,
+      "attempt_seconds": 115.41457834397443,
+      "check_seconds": 0.043844418018125,
+      "n": 50,
+      "n_stage": 50,
+      "n_chain": 50,
+      "E_stage": 75.18481463799253,
+      "E_chain": 115.41457834397443,
+      "E_verified": 115.45842276199255,
+      "E_verified_wilson": [
+        115.45842276199255,
+        124.32899829700563
+      ]
+    },
+    "2|0.0001|classical": {
+      "solver": "monomial_raw",
+      "stage_seconds": 0.00017342297360301018,
+      "attempt_seconds": 0.00017342297360301018,
+      "check_seconds": 0.026575012132525444,
+      "n": 1,
+      "n_stage": 1,
+      "n_chain": 1,
+      "E_stage": 0.00017342297360301018,
+      "E_chain": 0.00017342297360301018,
+      "E_verified": 0.026748435106128454,
+      "E_verified_wilson": null
+    },
+    "2|0.0001|neural_randfeat": {
+      "solver": "f_eig_pielm(nf=20)",
+      "stage_seconds": 0.013200869550928473,
+      "attempt_seconds": 0.013200869550928473,
+      "check_seconds": 0.026690261205658317,
+      "n": 50,
+      "n_stage": 50,
+      "n_chain": 50,
+      "E_stage": 0.013200869550928473,
+      "E_chain": 0.013200869550928473,
+      "E_verified": 0.03989113075658679,
+      "E_verified_wilson": [
+        0.03989113075658679,
+        0.04295593348027229
+      ]
+    },
+    "2|0.0001|neural_gradient": {
+      "solver": "a_prime_projection_diagonal",
+      "stage_seconds": 75.18481463799253,
+      "attempt_seconds": 115.41457834397443,
+      "check_seconds": 0.043844418018125,
+      "n": 50,
+      "n_stage": 49,
+      "n_chain": 49,
+      "E_stage": 76.71919861019646,
+      "E_chain": 117.76997790201472,
+      "E_verified": 117.81471710407403,
+      "E_verified_wilson": [
+        115.8685114653532,
+        128.99725711910997
+      ]
+    },
+    "2|1e-06|classical": {
+      "solver": "monomial_raw",
+      "stage_seconds": 0.00017342297360301018,
+      "attempt_seconds": 0.00017342297360301018,
+      "check_seconds": 0.026575012132525444,
+      "n": 1,
+      "n_stage": 1,
+      "n_chain": 1,
+      "E_stage": 0.00017342297360301018,
+      "E_chain": 0.00017342297360301018,
+      "E_verified": 0.026748435106128454,
+      "E_verified_wilson": null
+    },
+    "2|1e-06|neural_randfeat": {
+      "solver": "f_eig_pielm(nf=80)",
+      "stage_seconds": 0.01381837553344667,
+      "attempt_seconds": 0.01381837553344667,
+      "check_seconds": 0.02746766898781061,
+      "n": 50,
+      "n_stage": 45,
+      "n_chain": 45,
+      "E_stage": 0.015353750592718521,
+      "E_chain": 0.015353750592718521,
+      "E_verified": 0.04587338280139698,
+      "E_verified_wilson": [
+        0.04316257028026498,
+        0.05250021112431147
+      ]
+    },
+    "2|1e-06|neural_gradient": {
+      "solver": "c_curriculum(stage1=0.5)",
+      "stage_seconds": 86.15111762401648,
+      "attempt_seconds": 123.68698844616301,
+      "check_seconds": 0.043844418018125,
+      "n": 50,
+      "n_stage": 1,
+      "n_chain": 1,
+      "E_stage": 4307.555881200824,
+      "E_chain": 6184.349422308151,
+      "E_verified": 6186.541643209057,
+      "E_verified_wilson": [
+        1178.9004606701342,
+        34959.52780179905
+      ]
+    },
+    "3|0.01|classical": {
+      "solver": "monomial_raw",
+      "stage_seconds": 0.00017342297360301018,
+      "attempt_seconds": 0.00017342297360301018,
+      "check_seconds": 0.039831437985412776,
+      "n": 1,
+      "n_stage": 1,
+      "n_chain": 1,
+      "E_stage": 0.00017342297360301018,
+      "E_chain": 0.00017342297360301018,
+      "E_verified": 0.04000486095901579,
+      "E_verified_wilson": null
+    },
+    "3|0.01|neural_randfeat": {
+      "solver": "f_eig_pielm(nf=20)",
+      "stage_seconds": 0.013200869550928473,
+      "attempt_seconds": 0.013200869550928473,
+      "check_seconds": 0.04005313524976373,
+      "n": 50,
+      "n_stage": 50,
+      "n_chain": 50,
+      "E_stage": 0.013200869550928473,
+      "E_chain": 0.013200869550928473,
+      "E_verified": 0.0532540048006922,
+      "E_verified_wilson": [
+        0.0532540048006922,
+        0.05734546613219062
+      ]
+    },
+    "3|0.01|neural_gradient": {
+      "solver": "c_curriculum(stage1=0.5)",
+      "stage_seconds": 123.04701621388085,
+      "attempt_seconds": 246.73400466004387,
+      "check_seconds": 0.07227434392552823,
+      "n": 50,
+      "n_stage": 50,
+      "n_chain": 50,
+      "E_stage": 123.04701621388085,
+      "E_chain": 246.73400466004387,
+      "E_verified": 246.8062790039694,
+      "E_verified_wilson": [
+        246.8062790039694,
+        265.7682021625189
+      ]
+    },
+    "3|0.001|classical": {
+      "solver": "monomial_raw",
+      "stage_seconds": 0.00017342297360301018,
+      "attempt_seconds": 0.00017342297360301018,
+      "check_seconds": 0.039831437985412776,
+      "n": 1,
+      "n_stage": 1,
+      "n_chain": 1,
+      "E_stage": 0.00017342297360301018,
+      "E_chain": 0.00017342297360301018,
+      "E_verified": 0.04000486095901579,
+      "E_verified_wilson": null
+    },
+    "3|0.001|neural_randfeat": {
+      "solver": "f_eig_pielm(nf=20)",
+      "stage_seconds": 0.013200869550928473,
+      "attempt_seconds": 0.013200869550928473,
+      "check_seconds": 0.04005313524976373,
+      "n": 50,
+      "n_stage": 49,
+      "n_chain": 49,
+      "E_stage": 0.01347027505196783,
+      "E_chain": 0.01347027505196783,
+      "E_verified": 0.05434082122519612,
+      "E_verified_wilson": [
+        0.053443153978855636,
+        0.05949865229025631
+      ]
+    },
+    "3|0.001|neural_gradient": {
+      "solver": "c_curriculum(stage1=0.5)",
+      "stage_seconds": 123.04701621388085,
+      "attempt_seconds": 246.73400466004387,
+      "check_seconds": 0.07227434392552823,
+      "n": 50,
+      "n_stage": 50,
+      "n_chain": 50,
+      "E_stage": 123.04701621388085,
+      "E_chain": 246.73400466004387,
+      "E_verified": 246.8062790039694,
+      "E_verified_wilson": [
+        246.8062790039694,
+        265.7682021625189
+      ]
+    },
+    "3|0.0001|classical": {
+      "solver": "monomial_raw",
+      "stage_seconds": 0.00017342297360301018,
+      "attempt_seconds": 0.00017342297360301018,
+      "check_seconds": 0.039831437985412776,
+      "n": 1,
+      "n_stage": 1,
+      "n_chain": 1,
+      "E_stage": 0.00017342297360301018,
+      "E_chain": 0.00017342297360301018,
+      "E_verified": 0.04000486095901579,
+      "E_verified_wilson": null
+    },
+    "3|0.0001|neural_randfeat": {
+      "solver": "f_eig_pielm(nf=80)",
+      "stage_seconds": 0.01381837553344667,
+      "attempt_seconds": 0.01381837553344667,
+      "check_seconds": 0.04118436586577445,
+      "n": 50,
+      "n_stage": 50,
+      "n_chain": 50,
+      "E_stage": 0.01381837553344667,
+      "E_chain": 0.01381837553344667,
+      "E_verified": 0.05500274139922112,
+      "E_verified_wilson": [
+        0.05500274139922112,
+        0.05922855672341239
+      ]
+    },
+    "3|0.0001|neural_gradient": {
+      "solver": "c_curriculum(stage1=0.5)",
+      "stage_seconds": 123.04701621388085,
+      "attempt_seconds": 246.73400466004387,
+      "check_seconds": 0.07227434392552823,
+      "n": 50,
+      "n_stage": 48,
+      "n_chain": 48,
+      "E_stage": 128.17397522279256,
+      "E_chain": 257.0145881875457,
+      "E_verified": 257.0898739624681,
+      "E_verified_wilson": [
+        249.56115573404628,
+        285.1935956181355
+      ]
+    },
+    "3|1e-06|classical": {
+      "solver": "monomial_raw",
+      "stage_seconds": 0.0001931029837578535,
+      "attempt_seconds": 0.0001931029837578535,
+      "check_seconds": 0.039965628064237535,
+      "n": 1,
+      "n_stage": 1,
+      "n_chain": 1,
+      "E_stage": 0.0001931029837578535,
+      "E_chain": 0.0001931029837578535,
+      "E_verified": 0.04015873104799539,
+      "E_verified_wilson": null
+    },
+    "3|1e-06|neural_randfeat": {
+      "solver": "f_eig_pielm(nf=160)",
+      "stage_seconds": 0.017482117982581258,
+      "attempt_seconds": 0.017482117982581258,
+      "check_seconds": 0.049196788226254284,
+      "n": 50,
+      "n_stage": 9,
+      "n_chain": 9,
+      "E_stage": 0.09712287768100698,
+      "E_chain": 0.09712287768100698,
+      "E_verified": 0.3704383678268641,
+      "E_verified_wilson": [
+        0.2165176970617174,
+        0.6824727870675582
+      ]
+    },
+    "3|1e-06|neural_gradient": null
+  },
+  "mode1_ratios": {
+    "gradient / classical": {
+      "without_checks": 216441.1671781818,
+      "with_checks": 2771.251368613205
+    },
+    "random features / classical": {
+      "without_checks": 76.11949718465293,
+      "with_checks": 1.958020807987312
+    },
+    "gradient / random features": {
+      "without_checks": 2843.4392656737127,
+      "with_checks": 1415.3329511660445
+    }
+  },
+  "second_rule": {
+    "modes 1-3": {
+      "n": 300,
+      "max_relative_change": 1.623795504190253e-14
+    },
+    "modes 1-10": {
+      "n": 1000,
+      "max_relative_change": 5.484676635787682e-06
+    }
+  }
+}

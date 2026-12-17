@@ -89,9 +89,11 @@ use it.
 | `render/` | tables and figures built from the committed CSVs |
 | `drivers/` | one entry point per experiment, each writing a CSV and a manifest |
 
-Results are written to `docs/_generated/data/paper2/`. Every CSV has a sibling
-`manifest_*.json` carrying the git SHA, branch, library versions, platform and working
-precision of the run that wrote it. Runs that store per-seed mode shapes (`*_shapes.npz`) can
+Results are written to `docs/_generated/data/paper2/`. Each run writes a `manifest_*.json`
+with the git SHA, branch, library versions and platform; a driver that writes several tables has
+one manifest for all of them, and a few tables that only re-aggregate committed files have none.
+The working precision of a reduced-precision run is in its file name and, where present, in the
+`dtype` entry of its manifest. Runs that store per-seed mode shapes (`*_shapes.npz`) can
 be **re-scored without re-solving** — which was needed once, when a reference defect was found
 after the solves had already been committed.
 
@@ -120,8 +122,13 @@ data. They differ only in what their coefficient accuracy is exposed to: `κ₂(
 iterations with 95 % Wilson intervals. **They are not changed after seeing data.** The
 constants are pinned by tests, so changing one fails the suite.
 
+The rules, the seeds and the two budgets were fixed on 31 July 2026. The run grid of P1 was
+revised on 2 August, after exploratory runs at mode 3 and before the benchmark runs, and the
+cells of the 20,000-iteration runs were chosen after the 4,000-iteration results. The dated
+record is in `docs/paper2-cs/2026-07-31-p1-benchmark-specification-excerpt-en.md`.
+
 Arm (b′), the reduced-precision axis, the mode 11–16 extension and the two added P4
-projections came after the pre-specified grid. They reuse the scoring unchanged, and nothing
+projections came after that grid. They reuse the scoring unchanged, and nothing
 added after the fact overrides a pre-specified outcome.
 
 The storage-policy controls that followed (`drivers/run_paperA_mlst.py`: storage-time
@@ -131,6 +138,25 @@ had its decision quantities and predictions fixed in a dated document before its
 existed. Audits added after those data were seen (`drivers/paperA_mlst_audit.py`,
 `drivers/paperA_mlst_v3_checks.py` and the `*_posthoc` outputs) re-read or re-evaluate
 committed results and do not overwrite any pre-specified decision.
+
+The experiments of December 2026 follow the same order. `drivers/run_paperA_r1.py` holds them:
+small stored correlations at three budgets, float32 realizations from one verified prefix,
+assigned correlations and longer budgets on P4, CPU timings, and P4 with a denser training rule.
+Their specifications are the `docs/paper2-cs/2026-12-15-mlst-r1-*` documents; the decisions are
+in `paperA_r1_stats.json` and `paperA_r1_dense_stats.json`, and analyses written after the data
+were seen are in `paperA_r1_posthoc.json`. `drivers/paperA_r1_reanalysis.py` re-aggregates
+committed data after the fact and runs no training.
+`drivers/paperA_r1_reruns.py` trains the arms that had been run only once again, with the original
+calls, and compares the results with the committed records (bitwise agreement, class, largest
+difference). Arm (e) depends on the order of computations in a process, so it is trained twice in
+one process; the comparison is in `manifest_p1_r1_reruns_*.json`.
+`drivers/paperA_r1_acceptance.py` times the acceptance checks of all three solver families on one
+CPU core, rescores arm (f) with the full benchmark rule (it had been scored by the eigenvalue
+alone), and writes the stage, complete-chain, and check-inclusive expected times to
+`paperA_r1_costs.json`. The measurement is specified in
+`docs/paper2-cs/2026-12-16-mlst-r1-acceptance-costs-en.md`.
+`render/tables_r1.py` prints the tables of these experiments and of the costs from the committed
+files, and `render/figures_r1.py` draws the figures at print resolution.
 
 **Two senses of the seed count.** A result reports how many seeds a cell was *scored* over and,
 separately, how many its per-stage diagnostics *summarize*. The rule: diagnostics logged inside

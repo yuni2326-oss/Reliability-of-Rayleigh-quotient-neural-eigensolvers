@@ -22,24 +22,31 @@ from . import diagnostics as dgn
 from .net import EnsembleMLP
 
 
-# 저장 규약(MLST 재투고 계산, 사전규정 2026-10-14-mlst-prespecification.md). "raw"는 커밋된 경로 — 수렴한 망을
+# 저장 규약(10월 실험, 사전규정 2026-10-14-mlst-prespecification.md). "raw"는 커밋된 경로 — 수렴한 망을
 # 들고 매 반복 다시 잰다. "orthogonalized"는 저장 시 직교화(Rowan식) — 그 단계가 내놓은 사영된 상태를 고정 절점의
-# 배열로 저장한다. 대각 규칙과 함께 쓰면 고전 Gram–Schmidt이고, 정확 사영과 같은 연산자가 된다.
-STORAGE = ("raw", "orthogonalized")
+# 배열로 저장한다. 대각 규칙과 함께 쓰면 고전 Gram–Schmidt이고, 정확 사영과 같은 연산자가 된다. "reorthogonalized"
+# (12월 실험)는 저장 직전에 같은 규칙을 한 번 더 적용한다(CGS2). 보고하는 장과 λ는 한 번 사영한 것 그대로이므로
+# "orthogonalized"와의 차이는 저장 집합의 직교성뿐이다.
+STORAGE = ("raw", "orthogonalized", "reorthogonalized")
 
 
-def orthogonalize_pair(arrays, wq):
+def orthogonalize_pair(arrays, wq, passes: int = 1):
     """저장 시 직교화 — û_k = u_k − Σ_{j<k} (⟨u_k, û_j⟩_W / ⟨û_j, û_j⟩_W) û_j (고전 GS), 같은 계수를 φ″에도.
 
     `arrays`는 모드별 (φ, φ″) 목록이고 각 배열의 마지막 축이 절점이다(앞 축은 시드). 대각 규칙으로 사영한 그
-    단계의 출력과 같은 식이다 — 앞 저장 모드가 서로 직교하면 대각 규칙이 정확 사영이기 때문이다."""
+    단계의 출력과 같은 식이다 — 앞 저장 모드가 서로 직교하면 대각 규칙이 정확 사영이기 때문이다. `passes=2`는
+    벡터마다 같은 사영을 한 번 더 적용한다(CGS2) — 한 번째 사영의 반올림이 남긴 앞 모드 성분을 지운다."""
+    if int(passes) < 1:
+        raise ValueError(f"passes는 1 이상이어야 한다: {passes!r}")
     out = []
     for ph, d2 in arrays:
         u, u2 = ph, d2
-        for qh, q2 in out:
-            c = (wq * ph * qh).sum(-1) / (wq * qh * qh).sum(-1)
-            u = u - c[..., None] * qh
-            u2 = u2 - c[..., None] * q2
+        for _ in range(int(passes)):
+            base = u                          # 고전 GS — 계수는 그 회차에 들어온 벡터로 잰다
+            for qh, q2 in out:
+                c = (wq * base * qh).sum(-1) / (wq * qh * qh).sum(-1)
+                u = u - c[..., None] * qh
+                u2 = u2 - c[..., None] * q2
         out.append((u, u2))
     return out
 
@@ -88,7 +95,7 @@ def solve_sequential(n_modes: int, deflation, n_seeds: int = 50, iters=4000,
                      n_diag_seeds: int | None = None,
                      check_n_q: int | None = None,
                      device: str | None = None, storage: str = "raw",
-                     stored_arrays=None) -> dict:
+                     stored_arrays=None, on_snapshot=None) -> dict:
     """`iters`는 정수이거나 **모드별 예산 시퀀스**다.
 
     `barrier`는 사다리 I2용이다 — 초기화가 아니라 **목적함수에 붙는 항**으로, 목표
@@ -103,15 +110,18 @@ def solve_sequential(n_modes: int, deflation, n_seeds: int = 50, iters=4000,
     최적화가 도달한 함수까지 분해한다는 보장이 없다(P5에서 실측). 켜면 `lam_check`와
     `quad_drift`가 실린다. 기본은 꺼짐 — 커밋된 실행의 결과를 바꾸지 않는다.
 
-    `storage`·`stored_arrays`(MLST 재투고 계산)는 **배열 저장**을 연다. 고정 가우스 절점에서는 저장 모드를 망
+    `storage`·`stored_arrays`(10월 실험)는 **배열 저장**을 연다. 고정 가우스 절점에서는 저장 모드를 망
     대신 그 절점 위 (φ, φ″) 배열로 들고 있어도 같은 deflation이다. `stored_arrays`는 앞 모드들의 배열이며 그
     단계는 학습하지 않는다 — 같은 원시 쌍에서 모드 3만 푸는 고정 접두부, 같은 부분공간의 기저만 바꾸는 시험이
     이 경로다. 학습하는 단계의 초기화 시드는 순차 풀이와 같다(seed·1000 + k). `storage="orthogonalized"`는 그
-    단계의 사영된 상태를 저장한다(Rowan식 저장 시 직교화). 둘 다 기본값이면 커밋된 경로 그대로다."""
+    단계의 사영된 상태를 저장한다(Rowan식 저장 시 직교화). 둘 다 기본값이면 커밋된 경로 그대로다.
+
+    `on_snapshot(k, it, ens)`(12월 실험)는 이력을 남기는 반복마다 vmap 밖에서 불리는 기록용 훅이다. 그때의
+    파라미터는 이력의 R과 같은 반복의 것이다. 관찰만 하므로 켜도 학습은 비트 단위로 같다(시험이 확인한다)."""
     if storage not in STORAGE:
         raise ValueError(f"storage는 {STORAGE} 중 하나여야 합니다: {storage!r}")
     n_stored = 0 if stored_arrays is None else len(stored_arrays)
-    arrays_mode = storage == "orthogonalized" or n_stored > 0
+    arrays_mode = storage != "raw" or n_stored > 0
     if arrays_mode and nodes != "gauss":
         raise ValueError("배열 저장은 고정 가우스 절점에서만 같은 deflation이다(MC 절점은 매 반복 바뀐다)")
     if arrays_mode and check_n_q:
@@ -171,6 +181,8 @@ def solve_sequential(n_modes: int, deflation, n_seeds: int = 50, iters=4000,
         def redraw(_it):
             if nodes == "mc":
                 node_state["x"], node_state["w"] = core.mc_nodes(n_mc, gen, dev, dtype)
+            if on_snapshot is not None and (_it % snapshot_every == 0 or _it == budget[k]):
+                on_snapshot(k, _it, ens)
 
         def loss_one(p, *pv):
             x, w = node_state["x"], node_state["w"]
@@ -238,6 +250,12 @@ def solve_sequential(n_modes: int, deflation, n_seeds: int = 50, iters=4000,
             prevs.append(ens.clone_params())
         elif storage == "orthogonalized":
             prevs.append((ph.detach(), d2.detach()))        # 사영된 상태 = Rowan식 저장
+        elif storage == "reorthogonalized":
+            if prevs:                                       # 같은 규칙을 한 번 더(CGS2) — 저장본에만
+                with torch.no_grad():
+                    ph, d2, _ = vmap(lambda a, b, c, e:
+                                     deflation.apply(a, b, c, e, wq))(ph, d2, PH, PH2)
+            prevs.append((ph.detach(), d2.detach()))
         else:
             prevs.append((ph_raw.detach(), d2_raw.detach()))
 

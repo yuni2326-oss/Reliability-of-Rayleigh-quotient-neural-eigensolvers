@@ -1,0 +1,32 @@
+{
+  "git_sha": "ebfe35804a878dff28db2743dc92543f21cb76bc",
+  "git_branch": "unknown",
+  "git_dirty": true,
+  "timestamp_utc": "2026-12-16T09:40:20.689658+00:00",
+  "python": "3.12.3",
+  "numpy": "2.1.0",
+  "scipy": "1.17.1",
+  "mpmath": "1.3.0",
+  "platform": "Linux 6.17.0-1026-nvidia aarch64",
+  "precision": "fp64 + mpmath dps=50",
+  "driver": "paperA_r1_acceptance.times",
+  "launch": {
+    "git_sha": "ebfe35804a878dff28db2743dc92543f21cb76bc",
+    "git_dirty": false,
+    "timestamp_utc": "2026-12-16T09:40:07.984291+00:00"
+  },
+  "quick": false,
+  "reps": 21,
+  "threads": 1,
+  "cpu_affinity": [
+    7
+  ],
+  "load_average": [
+    3.2412109375,
+    2.9248046875,
+    2.28369140625
+  ],
+  "omp_num_threads": "1",
+  "checks": "check_field = evaluate the field and its curvature at 256 nodes (and deflate); check_defect = ||I - C||_2 of the stored set; check_score = eigenvalue error and MAC against 14 reference modes, including their evaluation; check_second_rule = re-evaluate on 512 nodes and recompute the quotient",
+  "specification": "2026-12-16-mlst-r1-acceptance-costs.md"
+}

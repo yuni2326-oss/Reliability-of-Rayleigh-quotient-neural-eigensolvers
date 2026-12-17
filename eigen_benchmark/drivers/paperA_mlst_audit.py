@@ -1,4 +1,4 @@
-"""논문 A MLST 결과 재검토(2026-10-15, 사용자 문서 `paperA_MLST_results_critical_review_2026-10-15.md`) 대응 감사.
+"""10월 실험 결과의 감사(2026-10-15, 자료를 본 뒤의 분석).
 
 학습 없이 커밋된 기록만 읽는다. 판정 규칙을 바꾸지 않고, 이미 판정된 결과를 다른 각도에서 센다(사후 진단).
 
@@ -254,7 +254,7 @@ def _p4(recs, rule, mode=3):
 
 
 def audit(data_dir: str, outdir: str | None = None) -> dict:
-    """커밋된 MLST 기록에서 재검토 대응 수치를 만든다 — `paperA_mlst_audit.json`과 세 CSV."""
+    """커밋된 기록에서 감사 수치를 만든다 — `paperA_mlst_audit.json`과 세 CSV."""
     outdir = outdir or data_dir
     j = lambda name: _jsonl(os.path.join(data_dir, name))     # noqa: E731
     rf, basis = j("p1_rf_records.jsonl"), j("p1_basis_invariance_records.jsonl")

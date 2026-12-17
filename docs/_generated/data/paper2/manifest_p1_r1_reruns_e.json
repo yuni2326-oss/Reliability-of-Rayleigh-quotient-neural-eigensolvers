@@ -1,0 +1,117 @@
+{
+  "git_sha": "281bca36eed823420966d5e567cbd9c53388958d",
+  "git_branch": "unknown",
+  "git_dirty": true,
+  "timestamp_utc": "2026-12-15T18:59:13.432161+00:00",
+  "python": "3.12.3",
+  "numpy": "2.1.0",
+  "scipy": "1.17.1",
+  "mpmath": "1.3.0",
+  "platform": "Linux 6.17.0-1021-nvidia aarch64",
+  "precision": "fp64 + mpmath dps=50",
+  "driver": "paperA_r1_reruns.main",
+  "launch": {
+    "git_sha": "281bca36eed823420966d5e567cbd9c53388958d",
+    "git_dirty": false,
+    "timestamp_utc": "2026-12-15T18:37:44.085675+00:00"
+  },
+  "arm": "e",
+  "n_seeds": 50,
+  "iters": 4000,
+  "recorded_in": [
+    "p1_neural_records.jsonl"
+  ],
+  "purpose": "reproduction check; the committed records and tables are unchanged",
+  "runs": [
+    {
+      "n": 300,
+      "bit_identical": 0,
+      "same_class": 198,
+      "max_difference": 0.2720238092624072,
+      "correct_recorded": {
+        "1": 10,
+        "2": 29,
+        "3": 22,
+        "4": 43,
+        "5": 45,
+        "6": 45
+      },
+      "correct_rerun": {
+        "1": 9,
+        "2": 32,
+        "3": 25,
+        "4": 38,
+        "5": 47,
+        "6": 45
+      }
+    },
+    {
+      "n": 300,
+      "bit_identical": 300,
+      "same_class": 300,
+      "max_difference": 0.0,
+      "correct_recorded": {
+        "1": 10,
+        "2": 29,
+        "3": 22,
+        "4": 43,
+        "5": 45,
+        "6": 45
+      },
+      "correct_rerun": {
+        "1": 10,
+        "2": 29,
+        "3": 22,
+        "4": 43,
+        "5": 45,
+        "6": 45
+      }
+    }
+  ],
+  "against_the_august_7_run": [
+    {
+      "n": 300,
+      "bit_identical": 300,
+      "same_class": 300,
+      "max_difference": 0.0,
+      "correct_recorded": {
+        "1": 9,
+        "2": 32,
+        "3": 25,
+        "4": 38,
+        "5": 47,
+        "6": 45
+      },
+      "correct_rerun": {
+        "1": 9,
+        "2": 32,
+        "3": 25,
+        "4": 38,
+        "5": 47,
+        "6": 45
+      }
+    },
+    {
+      "n": 300,
+      "bit_identical": 0,
+      "same_class": 198,
+      "max_difference": 0.2720238092624072,
+      "correct_recorded": {
+        "1": 9,
+        "2": 32,
+        "3": 25,
+        "4": 38,
+        "5": 47,
+        "6": 45
+      },
+      "correct_rerun": {
+        "1": 10,
+        "2": 29,
+        "3": 22,
+        "4": 43,
+        "5": 45,
+        "6": 45
+      }
+    }
+  ]
+}

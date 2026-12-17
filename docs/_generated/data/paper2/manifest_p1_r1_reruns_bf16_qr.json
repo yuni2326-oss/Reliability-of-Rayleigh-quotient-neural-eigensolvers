@@ -1,0 +1,57 @@
+{
+  "git_sha": "281bca36eed823420966d5e567cbd9c53388958d",
+  "git_branch": "unknown",
+  "git_dirty": true,
+  "timestamp_utc": "2026-12-15T18:54:23.757551+00:00",
+  "python": "3.12.3",
+  "numpy": "2.1.0",
+  "scipy": "1.17.1",
+  "mpmath": "1.3.0",
+  "platform": "Linux 6.17.0-1026-nvidia aarch64",
+  "precision": "fp64 + mpmath dps=50",
+  "driver": "paperA_r1_reruns.main",
+  "launch": {
+    "git_sha": "281bca36eed823420966d5e567cbd9c53388958d",
+    "git_dirty": false,
+    "timestamp_utc": "2026-12-15T18:24:13.030607+00:00"
+  },
+  "arm": "bf16_qr",
+  "n_seeds": 50,
+  "iters": 4000,
+  "recorded_in": [
+    "p1_bf16_records.jsonl"
+  ],
+  "purpose": "reproduction check; the committed records and tables are unchanged",
+  "runs": [
+    {
+      "n": 500,
+      "bit_identical": 500,
+      "same_class": 500,
+      "max_difference": 0.0,
+      "correct_recorded": {
+        "1": 35,
+        "2": 35,
+        "3": 1,
+        "4": 0,
+        "5": 0,
+        "6": 0,
+        "7": 0,
+        "8": 0,
+        "9": 0,
+        "10": 0
+      },
+      "correct_rerun": {
+        "1": 35,
+        "2": 35,
+        "3": 1,
+        "4": 0,
+        "5": 0,
+        "6": 0,
+        "7": 0,
+        "8": 0,
+        "9": 0,
+        "10": 0
+      }
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "status": "post hoc: the full benchmark rule applied to baselines that had been scored by the eigenvalue only",
+  "rows": [
+    {
+      "mode": 1,
+      "beta": 3.0,
+      "n_dof": 1410,
+      "outcome": "correct",
+      "mac": 0.9999819602960524,
+      "e_lam": 0.0008443368188244479
+    },
+    {
+      "mode": 2,
+      "beta": 1.0,
+      "n_dof": 322,
+      "outcome": "correct",
+      "mac": 0.9999742157377732,
+      "e_lam": 0.0021574666133175498
+    },
+    {
+      "mode": 3,
+      "beta": 3.0,
+      "n_dof": 1410,
+      "outcome": "correct",
+      "mac": 0.9999100828584049,
+      "e_lam": 0.002471244478221282
+    }
+  ],
+  "reference_n_dof": 5890,
+  "min_mac": 0.9999100828584049
+}

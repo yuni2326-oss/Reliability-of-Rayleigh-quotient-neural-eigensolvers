@@ -1,0 +1,38 @@
+{
+  "git_sha": "005e10ab9319fe9b0affe6176318ceb6f6f99709",
+  "git_branch": "unknown",
+  "git_dirty": true,
+  "timestamp_utc": "2026-12-15T12:57:52.883747+00:00",
+  "python": "3.12.3",
+  "numpy": "2.1.0",
+  "scipy": "1.17.1",
+  "mpmath": "1.3.0",
+  "platform": "Linux 6.17.0-1026-nvidia aarch64",
+  "precision": "fp64 + mpmath dps=50",
+  "driver": "run_paperA_r1.p4_relevel",
+  "launch": {
+    "git_sha": "005e10ab9319fe9b0affe6176318ceb6f6f99709",
+    "git_dirty": false,
+    "timestamp_utc": "2026-12-15T12:55:49.598503+00:00"
+  },
+  "quick": false,
+  "levels": [
+    0,
+    8
+  ],
+  "n_per_cell": 20,
+  "cells": [
+    "raw_diag_cont",
+    "basis_0.03",
+    "basis_0.1",
+    "basis_0.01",
+    "basis_0.3",
+    "proj_diag_4k",
+    "raw_exact_4k",
+    "raw_diag_20k",
+    "proj_diag_20k",
+    "raw_exact_20k"
+  ],
+  "rule": "only the eigenvalue criterion is re-evaluated; convergence and mode identity stay those of the training quadrature, as in the committed audit",
+  "prespecification": "2026-12-15-mlst-r1-prespecification.md"
+}

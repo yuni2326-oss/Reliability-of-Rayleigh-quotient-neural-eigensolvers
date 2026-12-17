@@ -1,4 +1,4 @@
-"""P1 저장 규약과 고정 접두부(MLST 재투고 계산, 사전규정 2026-10-14-mlst-prespecification.md).
+"""P1 저장 규약과 고정 접두부(10월 실험, 사전규정 2026-10-14-mlst-prespecification.md).
 
 P1의 가우스 절점은 고정이므로 저장 모드를 망 대신 절점 위 배열로 들고 있어도 같은 deflation이다. 그 위에서
 (i) 같은 원시 쌍에서 모드 3만 푸는 고정 접두부, (ii) 저장 시 직교화(Rowan식, RF), (iii) 같은 부분공간의 기저만
@@ -122,3 +122,81 @@ def test_default_storage_is_the_committed_raw_network_path():
     np.testing.assert_array_equal(a["lam"], b["lam"])
     np.testing.assert_array_equal(a["shapes"], b["shapes"])
     assert a["storage"] == "raw" and a["n_stored"] == 0
+
+
+# ── 12월 실험(사전규정 2026-12-15-mlst-r1-prespecification.md): 기록용 훅, 저장 시 2회 직교화 ──
+
+def test_snapshot_hook_runs_at_every_snapshot_and_leaves_the_training_bitwise_unchanged():
+    """훅은 학습을 관찰만 한다 — 켜도 λ·모드형·이력이 비트 단위로 같고, 학습하는 단계에서만 불린다."""
+    seq = sq.solve_sequential(2, df.ProjectionDiagonal(), **KW)
+    raw = _pair(seq)
+    calls = []
+
+    def hook(k, it, ens):
+        with torch.no_grad():
+            calls.append((k, it, float(sum(v.abs().sum() for v in ens.params.values()))))
+
+    a = sq.solve_sequential(4, df.ProjectionDiagonal(), stored_arrays=raw, **KW)
+    b = sq.solve_sequential(4, df.ProjectionDiagonal(), stored_arrays=raw, on_snapshot=hook, **KW)
+    np.testing.assert_array_equal(a["lam"], b["lam"])
+    np.testing.assert_array_equal(a["shapes"], b["shapes"])
+    for ha, hb in zip(a["history"], b["history"]):
+        assert [h[0] for h in ha] == [h[0] for h in hb]
+        for x, y in zip(ha, hb):
+            np.testing.assert_array_equal(x[2], y[2])
+    assert [(k, it) for k, it, _ in calls] == [(k, it) for k in (2, 3) for it in (0, 4, 8, 12)]
+    assert len({s for k, _, s in calls if k == 2}) == 4             # 반복마다 그때의 파라미터를 본다
+
+
+def _stiff_set_fp32(k=5, eps=3e-3):
+    """열마다 앞 열 + 작은 새 성분 — 한 번의 고전 GS로는 fp32 직교성이 크게 깨지는 저장 집합(시드 1개)."""
+    x = torch.linspace(0, 1, 257, dtype=torch.float64)
+    w = torch.full_like(x, 1.0 / 256)
+    w[[0, -1]] /= 2
+    B = [torch.sin((j + 1) * np.pi * x) for j in range(k)]
+    P = [B[0]]
+    for j in range(1, k):
+        P.append(P[-1] + eps * B[j])
+    f = lambda t: t.to(torch.float32)                                # noqa: E731
+    return [(f(p)[None], f(2.0 * p)[None]) for p in P], f(w)
+
+
+def _defect(arrays, w):
+    U = torch.stack([a[0] for a, _ in arrays]).double()
+    return sq.diagonal_operator_gap(U, w.double())
+
+
+def test_a_second_orthogonalization_pass_removes_the_float32_storage_defect():
+    arrays, w = _stiff_set_fp32()
+    one, two = sq.orthogonalize_pair(arrays, w), sq.orthogonalize_pair(arrays, w, passes=2)
+    assert _defect(one, w) > 1e-2
+    assert _defect(two, w) < 1e-6
+    for (p, d), (p0, d0) in zip(one, sq.orthogonalize_pair(arrays, w, passes=1)):
+        assert torch.equal(p, p0) and torch.equal(d, d0)            # 기본은 커밋된 한 번 경로
+    p, d = two[-1]
+    np.testing.assert_allclose(d.numpy(), 2.0 * p.numpy(), rtol=0, atol=1e-6)   # φ″에도 같은 계수
+    with pytest.raises(ValueError):
+        sq.orthogonalize_pair(arrays, w, passes=0)
+
+
+def test_reorthogonalized_storage_reports_the_first_pass_and_stores_the_second():
+    """RF2 — 보고하는 장과 λ는 RF와 같은 한 번 사영이고, 저장하는 장만 같은 규칙을 한 번 더 적용한 것이다."""
+    seq = sq.solve_sequential(2, df.ProjectionDiagonal(), dtype=torch.float32, **KW)
+    raw = [(torch.as_tensor(seq["raw_shapes"][k]).float(), torch.as_tensor(seq["raw_d2"][k]).float())
+           for k in range(2)]
+    w = torch.as_tensor(seq["wq"]).float()
+    rf = sq.orthogonalize_pair(raw, w)
+    kw = dict(dtype=torch.float32, stored_arrays=rf, **KW)
+    a = sq.solve_sequential(4, df.ProjectionDiagonal(), storage="orthogonalized", **kw)
+    b = sq.solve_sequential(4, df.ProjectionDiagonal(), storage="reorthogonalized", **kw)
+    np.testing.assert_array_equal(a["lam"][2], b["lam"][2])
+    np.testing.assert_array_equal(a["shapes"][2], b["shapes"][2])
+    for s in range(2):
+        Phi = torch.stack([rf[0][0][s], rf[1][0][s]])
+        one = torch.as_tensor(a["stored"][2][0][s]).float()
+        two = one - df.project_diagonal(one, Phi, w) @ Phi
+        np.testing.assert_allclose(b["stored"][2][0][s], two.numpy(), rtol=0, atol=1e-6 * float(one.abs().max()))
+    gap = lambda o: max(sq.diagonal_operator_gap(                     # noqa: E731
+        torch.stack([torch.as_tensor(o["stored"][k][0][s]) for k in range(3)]), torch.as_tensor(o["wq"]))
+        for s in range(2))
+    assert gap(b) <= gap(a)

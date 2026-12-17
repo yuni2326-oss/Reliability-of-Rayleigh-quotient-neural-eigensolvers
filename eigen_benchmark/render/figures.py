@@ -23,10 +23,13 @@ FAMILY_STYLE = {"classical": ("o", "#1b5e20"),
                 "neural_gradient": ("^", "#b71c1c")}
 
 
+DPI = 200          # 투고용 고해상도는 `figures_r1.main`이 올려 잡는다
+
+
 def _save(fig, outdir, name):
     os.makedirs(outdir, exist_ok=True)
     p = os.path.join(outdir, name)
-    fig.savefig(p, dpi=200, bbox_inches="tight")
+    fig.savefig(p, dpi=DPI, bbox_inches="tight")
     plt.close(fig)
     return p
 

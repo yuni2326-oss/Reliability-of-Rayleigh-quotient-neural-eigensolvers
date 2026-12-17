@@ -1,0 +1,28 @@
+{
+  "status": "post hoc: the full benchmark rule applied to solves that had been scored by the eigenvalue only",
+  "random_features": {
+    "n": 600,
+    "same_class": 600,
+    "bit_identical_e_lam": 600.0,
+    "min_mac": 0.9999663055816748,
+    "max_relative_difference_in_lambda": 0.0
+  },
+  "monomial": {
+    "8": {
+      "outcomes": [
+        "correct",
+        "correct",
+        "correct"
+      ],
+      "min_mac": 0.9999999713772535
+    },
+    "10": {
+      "outcomes": [
+        "correct",
+        "correct",
+        "correct"
+      ],
+      "min_mac": 0.9999999999820841
+    }
+  }
+}

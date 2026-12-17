@@ -1,0 +1,4 @@
+problem,item,mode,iters,solver,reps,threads,seconds_median,seconds_min,seconds_max
+P1,neural_stage,1,4000,c_curriculum,3,1,20.66129138006363,20.63570060802158,20.663035457022488
+P1,neural_stage,2,4000,c_curriculum,3,1,42.21125784702599,42.11396634182893,42.25676741299685
+P1,neural_stage,3,4000,c_curriculum,3,1,61.533097750041634,61.52769084810279,61.60507510590833

@@ -1,0 +1,2 @@
+problem,arm,mode,ladder,nodes,n,p_correct,wilson_lo,wilson_hi,correct,lower_mode_basin,spurious,non_converged,p_accurate,e_lam_median,mac_median,Lam_median,Lam_ref,iters,seconds,n_q,E_T_success,cell,storage,in_span
+P4,p4_neural_2d[diagonal projection],3,I0,gauss2d,50,0.06,0.02061497034419782,0.16217091692052335,3,14,0,33,0.16,0.48381492214063165,0.9921185787324274,5.184871125692325,10.044597079780198,20000,2858.029052176047,1200,47633.81753626745,raw_diag_20k,raw,20

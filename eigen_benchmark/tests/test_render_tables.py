@@ -783,9 +783,9 @@ def test_appendix_d_reports_the_bfloat16_attempt_and_why_it_is_not_a_third_point
     assert "source:" in s
 
 
-def test_appendix_d_is_registered_for_injection():
+def test_appendix_d_is_registered_for_injection(tmp_path):
     from eigen_benchmark.render import inject
-    assert "appendix_d" in inject.render_all()
+    assert "appendix_d" in inject.render_all(fig_dir=str(tmp_path))      # 기본 경로에 쓰면 저장소의 그림이 바뀐다
 
 
 def test_the_availability_record_names_every_working_precision_in_the_data():

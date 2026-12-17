@@ -1,0 +1,52 @@
+{
+  "git_sha": "9151950e72df67fe86422008c2aa02ac39884c3c",
+  "git_branch": "unknown",
+  "git_dirty": true,
+  "timestamp_utc": "2026-12-15T10:22:14.794473+00:00",
+  "python": "3.12.3",
+  "numpy": "2.1.0",
+  "scipy": "1.17.1",
+  "mpmath": "1.3.0",
+  "platform": "Linux 6.17.0-1026-nvidia aarch64",
+  "precision": "fp64 + mpmath dps=50",
+  "driver": "run_paperA_r1.p1_small_r",
+  "launch": {
+    "git_sha": "9151950e72df67fe86422008c2aa02ac39884c3c",
+    "git_dirty": false,
+    "timestamp_utc": "2026-12-15T08:56:55.981057+00:00"
+  },
+  "quick": false,
+  "n_seeds": 50,
+  "alphas": [
+    0.0,
+    1e-05,
+    3e-05,
+    0.0001,
+    0.0003,
+    0.001,
+    0.003,
+    0.01
+  ],
+  "budgets": [
+    1000,
+    4000,
+    20000
+  ],
+  "guard": [
+    [
+      1000,
+      0.05
+    ]
+  ],
+  "basis": "v1 = q1, v2 = (q2 + alpha q1)/sqrt(1 + alpha^2) from the archived frozen prefix pair, as p1_basis",
+  "schedule": "StepLR(floor(iters/3), 0.4) scales with the budget, as in every committed budget variant",
+  "amp_raw": "||P phi||/||phi - P phi|| of the raw mode-3 output in the mass norm (P = stored span)",
+  "frac_span": "||P phi~||^2/||phi~||^2 of the deflated field",
+  "reproduction_gate": {
+    "checked": true,
+    "n": 50,
+    "bit_identical": 50,
+    "pass": true
+  },
+  "prespecification": "2026-12-15-mlst-r1-prespecification.md"
+}

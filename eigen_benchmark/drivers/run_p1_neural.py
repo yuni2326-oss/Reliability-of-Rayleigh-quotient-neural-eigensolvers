@@ -1172,7 +1172,7 @@ def run_orthogonality_diagnostic(outdir=None, n_seeds: int = 50, iters: int = 40
             dev_f = torch.linalg.matrix_norm(C - eye, ord="fro").cpu().numpy()
             offmax = torch.triu(C - eye, 1).abs().amax(dim=(-2, -1)).cpu().numpy()
             # **역그람 불일치**(옛 이름 op_rel_diff). 이것은 계수사상 G⁻¹ ↔ D⁻¹의
-            # 상대거리이고 사영 연산자 자체의 거리가 아니다 — 검토자가 지적한 대로
+            # 상대거리이고 사영 연산자 자체의 거리가 아니다 —
             # 이름과 해석을 분리해서 싣는다.
             Gi = torch.linalg.inv(G)
             Di = torch.diag_embed(1.0 / torch.diagonal(G, dim1=-2, dim2=-1))

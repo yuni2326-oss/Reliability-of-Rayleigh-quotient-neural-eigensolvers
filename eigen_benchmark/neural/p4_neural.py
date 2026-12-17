@@ -90,7 +90,7 @@ def _graded_cuts(a: float, b: float, corner: float, layers: int, ratio: float):
 
 def quadrature_graded(n_per_cell: int = 20, layers: int = 0, device: str = "cpu",
                       ratio: float = 0.5):
-    """재진입 코너 (1, 1) 쪽으로 등급을 준 합성 텐서 가우스(P4-ADF, MLST 재투고 계산).
+    """재진입 코너 (1, 1) 쪽으로 등급을 준 합성 텐서 가우스(P4-ADF, 10월 실험).
 
     블록마다 두 축을 코너 쪽으로 L·ratio^j(j = 1..layers)에서 잘라 (layers + 1)²개 셀로 나누고, 셀마다
     `n_per_cell`² 가우스를 깐다. `layers = 0`이면 훈련 구적 `quadrature(n_per_cell)`과 같은 점이다."""
@@ -264,7 +264,7 @@ def _project_qr(S, P, w, drop_rtol: float | None = None):
 PROJECTIONS = {"exact": _project_exact, "diagonal": _project_diagonal,
                "qr": _project_qr}
 
-# 저장 규약(MLST 재투고 계산). "projected"는 커밋된 경로 — 학습한 단계의 사영된 상태를 저장하므로 저장 집합이
+# 저장 규약(10월 실험). "projected"는 커밋된 경로 — 학습한 단계의 사영된 상태를 저장하므로 저장 집합이
 # 구성상 직교이고 세 규칙이 같은 사영이다. "raw"는 P1처럼 사영 전 원시 상태를 저장한다.
 STORAGE = ("projected", "raw")
 SPAN_KEYS = ("k", "kappa_gram", "kappa_gram_times_eps", "dev_identity", "max_offdiag",
@@ -359,7 +359,9 @@ def solve_p4_neural(n_modes: int = 3, n_seeds: int = 50, iters: int = 4000,
                     geometry=None, projection: str = "exact",
                     check_n_per_block: int | None = None,
                     device: str | None = None, storage: str = "projected",
-                    return_params: bool = False, per_seed_span: bool = False) -> dict:
+                    return_params: bool = False, per_seed_span: bool = False,
+                    stored_states=None, on_snapshot=None,
+                    continue_to: int | None = None, continue_lr: float | None = None) -> dict:
     """L형 평면탄성의 최저 n_modes개 Ω²를 순차 Rayleigh 최소화로 푼다.
 
     `projection`은 P1의 arm과 같은 세 규칙이다: `"exact"` = (b) 정확 질량-직교 사영(기본),
@@ -376,13 +378,27 @@ def solve_p4_neural(n_modes: int = 3, n_seeds: int = 50, iters: int = 4000,
     과소적분된 셀은 하한 스캔에 걸리지 않으므로, 그 빈틈은 두 차수로만 닫힌다.
     기본은 꺼짐 — 커밋된 실행의 결과를 바꾸지 않는다.
 
-    `storage`(MLST 재투고 계산): 기본 "projected"는 커밋된 경로로, 저장 집합이 구성상 직교라 세 규칙이 같은
+    `storage`(10월 실험): 기본 "projected"는 커밋된 경로로, 저장 집합이 구성상 직교라 세 규칙이 같은
     사영이다. "raw"는 P1처럼 사영 전 원시 상태를 저장한다 — 모드 1·2는 두 규약에서 같고(모드 2는 저장 모드
     하나에 사영한다) 모드 3부터 갈린다. `return_params`는 단계마다 망 파라미터를, `per_seed_span`은 시드마다
     저장 집합의 진단과 적용 사영의 누설(`span_per_seed`)을 싣는다. 셋 다 기본값이면 커밋된 경로 그대로다.
+
+    12월 실험의 인자(모두 기본은 꺼짐). `stored_states`는 앞 단계들이 저장한 상태 (시드, 6, n_q)의 목록이고 그
+    단계는 학습하지 않는다(P1의 `stored_arrays`와 같다) — 넘기는 쪽이 저장 규약에 맞는 상태를 준다. `on_snapshot(k,
+    it, ens)`는 이력을 남기는 반복마다 불리는 기록용 훅이다. `continue_to`는 원래 일정(`iters`)을 끝까지 돈 뒤 같은
+    최적화 상태로 `continue_to`까지 더 돈다. 그 구간의 학습률은 `continue_lr`로 고정한다 — 원래 예산의 끝 상태를
+    그대로 지나가므로, 수렴하지 않은 실행이 어디로 가고 있었는지를 같은 실행에서 본다.
     """
     if storage not in STORAGE:
         raise ValueError(f"storage는 {STORAGE} 중 하나여야 합니다: {storage!r}")
+    n_stored = 0 if stored_states is None else len(stored_states)
+    if n_stored >= n_modes:
+        raise ValueError(f"저장 단계 {n_stored}개로는 풀 단계가 남지 않는다(n_modes={n_modes})")
+    if n_stored and check_n_per_block:
+        raise ValueError("검사 격자 재평가는 망을 다시 재야 한다 — 저장 상태와 함께 쓰지 않는다")
+    if continue_to is not None and (int(continue_to) <= int(iters) or continue_lr is None):
+        raise ValueError("continue_to는 iters보다 커야 하고 continue_lr을 함께 정해야 한다")
+    last = int(iters) if continue_to is None else int(continue_to)
     torch.set_default_dtype(torch.float64)
     dev = device or ("cuda" if torch.cuda.is_available() else "cpu")
     g = P4_GEOMETRY if geometry is None else geometry
@@ -395,6 +411,19 @@ def solve_p4_neural(n_modes: int = 3, n_seeds: int = 50, iters: int = 4000,
     lam, shapes, prevs, stage_secs, hists = [], [], [], [], []
     span_diag, raw_shapes, span_rows = [], [], []
     for k in range(n_modes):
+        if k < n_stored:
+            # 저장된 단계 — 학습하지 않는다. 주어진 상태가 곧 그 단계의 저장 모드다.
+            St = torch.as_tensor(stored_states[k]).to(device=dev, dtype=torch.float64)
+            with torch.no_grad():
+                lam.append(vmap(lambda a: _rq_from_state(a, w, nu))(St).clamp_min(0).cpu().numpy())
+            shapes.append(St[:, :2].cpu().numpy())
+            raw_shapes.append(St[:, :2].cpu().numpy())
+            hists.append([])
+            stage_secs.append(0.0)
+            span_diag.append(None)
+            ensembles.append(None)
+            prevs.append(St)
+            continue
         ens = EnsembleVecMLP(n_seeds, width, depth, seed=seed * 1000 + k, device=dev)
         ensembles.append(ens)
         opt = torch.optim.Adam(list(ens.params.values()), lr=lr)
@@ -417,17 +446,23 @@ def solve_p4_neural(n_modes: int = 3, n_seeds: int = 50, iters: int = 4000,
 
         t0, hist = time.perf_counter(), []
         prev_stack = tuple(prevs)          # 각 원소가 (n_seeds, 6, n_q) — vmap이 시드축을 맵
-        for it in range(iters + 1):
+        for it in range(last + 1):
+            if it == iters and last > iters:                  # 원래 일정이 끝났다 — 이후 학습률을 고정한다
+                for g_ in opt.param_groups:
+                    g_["lr"] = float(continue_lr)
             r = vmap(loss_one)(ens.params, *prev_stack)
-            if it % snapshot_every == 0 or it == iters:
+            if it % snapshot_every == 0 or it == iters or it == last:
                 with torch.no_grad():
                     R = vmap(snap_one)(ens.params, *prev_stack)
                 hist.append((it, time.perf_counter() - t0, R.cpu().numpy()))
-            if it == iters:
+                if on_snapshot is not None:
+                    on_snapshot(k, it, ens)
+            if it == last:
                 break
             r.sum().backward()
             opt.step()
-            sched.step()
+            if it < iters:
+                sched.step()
             opt.zero_grad()
         stage_secs.append(time.perf_counter() - t0)
         hists.append(hist)
@@ -479,8 +514,10 @@ def solve_p4_neural(n_modes: int = 3, n_seeds: int = 50, iters: int = 4000,
                if check_n_per_block else {}),
             "lam": np.array(lam), "shapes": np.array(shapes),
             "raw_shapes": np.array(raw_shapes), "storage": storage,
-            "params": ([{k_: v.detach().cpu().numpy() for k_, v in e.params.items()}
+            "params": ([None if e is None else
+                        {k_: v.detach().cpu().numpy() for k_, v in e.params.items()}
                         for e in ensembles] if return_params else None),
+            "n_stored": n_stored, "continue_to": continue_to, "continue_lr": continue_lr,
             **({"span_per_seed": span_rows} if per_seed_span else {}),
             "history": hists, "stage_seconds": stage_secs,
             "seconds": float(sum(stage_secs)),

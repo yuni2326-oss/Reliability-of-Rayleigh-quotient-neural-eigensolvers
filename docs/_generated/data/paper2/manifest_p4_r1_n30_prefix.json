@@ -1,0 +1,35 @@
+{
+  "git_sha": "0a2455526e29128bda5a45245fdf197d0d732e75",
+  "git_branch": "unknown",
+  "git_dirty": true,
+  "timestamp_utc": "2026-12-15T14:25:47.103793+00:00",
+  "python": "3.12.3",
+  "numpy": "2.1.0",
+  "scipy": "1.17.1",
+  "mpmath": "1.3.0",
+  "platform": "Linux 6.17.0-1021-nvidia aarch64",
+  "precision": "fp64 + mpmath dps=50",
+  "driver": "run_paperA_r1.p4_dense_prefix",
+  "launch": {
+    "git_sha": "0a2455526e29128bda5a45245fdf197d0d732e75",
+    "git_dirty": false,
+    "timestamp_utc": "2026-12-15T13:44:03.372086+00:00"
+  },
+  "quick": false,
+  "n_seeds": 50,
+  "iters": 4000,
+  "n_per_block": 30,
+  "width": 64,
+  "depth": 4,
+  "n_ref": 8,
+  "beta": 3.0,
+  "rule": "diagonal",
+  "storage": "raw",
+  "modes": [
+    1,
+    2
+  ],
+  "seconds": 2501.8410330398474,
+  "params": "p4_params_r1_n30_prefix.npz (not in the repository)",
+  "prespecification": "2026-12-15-mlst-r1-prespecification-addendum2.md"
+}
